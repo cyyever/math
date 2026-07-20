@@ -5,18 +5,31 @@
  */
 #pragma once
 
+#include <compare>
+#include <concepts>
+#include <cstddef>
+#include <cstdint>
+#include <functional>
+#include <iterator>
+#include <limits>
+#include <ostream>
+#include <span>
+#include <string>
+#include <string_view>
+#include <type_traits>
+#include <utility>
+#include <vector>
+
 #include <boost/container_hash/hash.hpp>
-import std;
 namespace cyy::math {
 
   class integer final {
   public:
     integer() : digits{0} {}
 
-    template <typename T, typename = std::enable_if_t<std::is_integral_v<T>>>
-    integer(T num) {
+    template <std::integral T> integer(T num) {
       bool add_one = false;
-      if constexpr (!std::is_unsigned<T>::value) {
+      if constexpr (std::signed_integral<T>) {
         if (num < 0) {
           non_negative = false;
           if (num == std::numeric_limits<T>::min()) {

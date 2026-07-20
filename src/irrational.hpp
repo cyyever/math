@@ -5,6 +5,8 @@
  */
 #pragma once
 
+#include <utility>
+
 #include "rational.hpp"
 
 namespace cyy::math {

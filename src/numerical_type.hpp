@@ -1,8 +1,11 @@
 /*!
- * \file template.hpp
+ * \file numerical_type.hpp
  *
  * \brief
  */
+#pragma once
+
+#include <type_traits>
 
 #include "integer.hpp"
 #include "rational.hpp"

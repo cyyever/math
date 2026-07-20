@@ -5,6 +5,13 @@
  */
 #pragma once
 
+#include <algorithm>
+#include <cstddef>
+#include <cstdint>
+#include <fstream>
+#include <ranges>
+#include <vector>
+
 #include "exception.hpp"
 #include "integer.hpp"
 namespace cyy::math {
