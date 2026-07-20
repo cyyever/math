@@ -5,6 +5,15 @@
  */
 #pragma once
 
+#include <compare>
+#include <concepts>
+#include <cstddef>
+#include <functional>
+#include <ostream>
+#include <string>
+#include <string_view>
+#include <utility>
+
 #include <boost/functional/hash.hpp>
 
 #include "integer.hpp"

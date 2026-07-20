@@ -5,6 +5,10 @@
  */
 #pragma once
 
+#include <concepts>
+#include <limits>
+#include <type_traits>
+
 #include "exception.hpp"
 #include "integer.hpp"
 #include "rational.hpp"
@@ -21,12 +25,13 @@ namespace std {
 } // namespace std
 namespace cyy::math {
 
-  template <typename BASE_T, typename POWER_T,
-            typename = std::enable_if_t<(std::is_same_v<BASE_T, integer> ||
-                                         std::is_same_v<BASE_T, rational>) &&
-                                        std::is_integral_v<POWER_T>>>
+  template <typename T>
+  concept exact_number =
+      std::same_as<T, integer> || std::same_as<T, rational>;
+
+  template <exact_number BASE_T, std::integral POWER_T>
   BASE_T exponent(BASE_T base, POWER_T power) {
-    if constexpr (std::is_unsigned<POWER_T>::value) {
+    if constexpr (std::unsigned_integral<POWER_T>) {
       BASE_T res = 1;
 
       while (power != 0) {
@@ -40,7 +45,7 @@ namespace cyy::math {
     } else {
       bool add_one = false;
       if (power < 0) {
-        if constexpr (!std::is_same_v<BASE_T, rational>) {
+        if constexpr (!std::same_as<BASE_T, rational>) {
           throw exception::invalid_type("not rational base");
         } else {
           base = 1 / base;
@@ -60,9 +65,7 @@ namespace cyy::math {
     }
   }
 
-  template <typename T, typename = std::enable_if_t<std::is_integral_v<T> &&
-                                                    std::is_unsigned_v<T>>>
-  integer factorial(T n) {
+  template <std::unsigned_integral T> integer factorial(T n) {
     if (n <= 1) {
       return 1;
     }
@@ -75,10 +78,7 @@ namespace cyy::math {
     return res;
   }
 
-  template <typename BASE_T,
-            typename = std::enable_if_t<(std::is_same_v<BASE_T, integer> ||
-                                         std::is_same_v<BASE_T, rational>)>>
-  BASE_T abs(BASE_T value) {
+  template <exact_number BASE_T> BASE_T abs(BASE_T value) {
     value.set_non_negative();
     return value;
   }
